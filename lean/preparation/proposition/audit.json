@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当删除集为空时是初图的轨道条件，当全部删除时轨道条件为空真",
+      "clause": "source-claim",
+      "conclusion": "同时要求每个删除子集后连通、指数不变及剩余指定顶点同轨道",
+      "definitions": "删除后顶点用补集子类型表示，自同构是所得诱导子图到自身的图同构",
+      "dependencies": "比较两未删圈通过交换它们而固定公共根。模型使用 Mathlib 图同构和有限集",
+      "hypotheses": "初图连通，指定集合的基数为 k；轨道条件只量化尚可用的指定顶点",
+      "nonvacuity": "取 t 等于一得到四十一顶点的图和两个指定点，四种删除子集的指数都为五千四百二十四",
+      "quantifiers": "每个正整数 k 都有一张图和恰好 k 个指定顶点，可删去指定集合的任意子集",
+      "scope_and_credit": "第二页推论一和第四页的证明均覆盖任意次序。原文允许从更长构造中选取所需大小的集合",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a16363897b72cff498cd882eda648e3f4e5ca058faf637dacb5b7e864493a898",
+  "repository": "lean4human/L4H-20261214-113519-9C60-ArbitraryOrderDeletionPreservesWienerIndex",
+  "reviewer_operation": "site-review-SmMazcveD1o1P5xQ_O2omc3kHpKfp5bGHpl0P6u12Mc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "每个正整数 k 都有一张图和恰好 k 个指定顶点，可删去指定集合的任意子集。删除后顶点用补集子类型表示，自同构是所得诱导子图到自身的图同构。初图连通，指定集合的基数为 k；轨道条件只量化尚可用的指定顶点。同时要求每个删除子集后连通、指数不变及剩余指定顶点同轨道。当删除集为空时是初图的轨道条件，当全部删除时轨道条件为空真。取 t 等于一得到四十一顶点的图和两个指定点，四种删除子集的指数都为五千四百二十四。比较两未删圈通过交换它们而固定公共根。模型使用 Mathlib 图同构和有限集。第二页推论一和第四页的证明均覆盖任意次序。原文允许从更长构造中选取所需大小的集合",
+  "source_digest": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880",
+  "target_id": "proposition"
+}

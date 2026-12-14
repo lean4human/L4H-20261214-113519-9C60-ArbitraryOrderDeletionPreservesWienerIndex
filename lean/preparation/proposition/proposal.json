@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "orbit",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (S : Finset (Fin n)),\n      G.Connected ∧ S.card = k ∧\n      ∀ erased : Finset (Fin n), erased ⊆ S →\n        (deleteVertices G erased).Connected ∧ doubledWiener (deleteVertices G erased) = doubledWiener G ∧\n        (∀ a b : {v : Fin n // v ∉ erased}, a.val ∈ S → b.val ∈ S →\n          ∃ e : deleteVertices G erased ≃g deleteVertices G erased, e a = b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
+  "reading": {
+    "en": {
+      "contribution": "The orbit assertion and Wiener-index equality constrain every deletion stage.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "The orbit assertion and Wiener-index equality constrain every deletion stage.",
+      "statement": "For each positive integer $k$, there is a finite connected simple graph and a designated $k$-element subset. After deleting any subcollection, the graph stays connected with its original Wiener index, and all remaining designated vertices lie in one automorphism orbit.",
+      "title": "Arbitrary-order vertex deletion with constant Wiener index"
+    },
+    "zh": {
+      "contribution": "轨道断言和维纳指数等式均覆盖每个删除阶段。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "轨道断言和维纳指数等式均覆盖每个删除阶段。",
+      "statement": "对每个正整数 $k$，存在有限连通简单图及一个含 $k$ 个顶点的指定集合。删去该集合的任意子集后，图仍连通且保持原维纳指数。剩余的指定顶点属于同一个自同构轨道。",
+      "title": "任意顺序删除指定顶点保持维纳指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C60-ArbitraryOrderDeletionPreservesWienerIndex",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "For each positive integer $k$, there is a finite connected simple graph and a designated $k$-element subset. After deleting any subcollection, the graph stays connected with its original Wiener index, and all remaining designated vertices lie in one automorphism orbit.",
+      "correspondence": "The orbit assertion and Wiener-index equality constrain every deletion stage.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-SmMazcveD1o1P5xQ_O2omc3kHpKfp5bGHpl0P6u12Mc",
+      "scope": "Page 2, Corollary 1, deletions in any order",
+      "source_statement": "orbit"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
+    "reviewer": "site-review-SmMazcveD1o1P5xQ_O2omc3kHpKfp5bGHpl0P6u12Mc",
+    "source_sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880",
+    "target_digest": "47244f1aa3cdc0efcb2057536bb84442c1214f64f001f1b24b0c1c20ce491435"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 2, Corollary 1, deletions in any order",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
+    "sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880"
+  },
+  "source_digest": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880",
+  "sources": {
+    "README.md": {
+      "sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef deleteVertices {n : ℕ} (G : SimpleGraph (Fin n)) (removed : Finset (Fin n)) :\n    SimpleGraph {v : Fin n // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (S : Finset (Fin n)),\n      G.Connected ∧ S.card = k ∧\n      ∀ erased : Finset (Fin n), erased ⊆ S →\n        (deleteVertices G erased).Connected ∧ doubledWiener (deleteVertices G erased) = doubledWiener G ∧\n        (∀ a b : {v : Fin n // v ∉ erased}, a.val ∈ S → b.val ∈ S →\n          ∃ e : deleteVertices G erased ≃g deleteVertices G erased, e a = b)\n",
+    "state": "preparing",
+    "target_digest": "47244f1aa3cdc0efcb2057536bb84442c1214f64f001f1b24b0c1c20ce491435"
+  },
+  "target_id": "proposition"
+}
