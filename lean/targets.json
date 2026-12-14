@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C60-ArbitraryOrderDeletionPreservesWienerIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "47244f1aa3cdc0efcb2057536bb84442c1214f64f001f1b24b0c1c20ce491435",
+      "source": {
+        "revision": "3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
+        "path": "README.md",
+        "sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 2, Corollary 1, deletions in any order",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, there is a finite connected simple graph and a designated $k$-element subset. After deleting any subcollection, the graph stays connected with its original Wiener index, and all remaining designated vertices lie in one automorphism orbit.",
+          "title": "Arbitrary-order vertex deletion with constant Wiener index",
+          "value": "The orbit assertion and Wiener-index equality constrain every deletion stage."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，存在有限连通简单图及一个含 $k$ 个顶点的指定集合。删去该集合的任意子集后，图仍连通且保持原维纳指数。剩余的指定顶点属于同一个自同构轨道。",
+          "title": "任意顺序删除指定顶点保持维纳指数",
+          "value": "轨道断言和维纳指数等式均覆盖每个删除阶段。"
+        }
+      }
+    }
+  }
 }
