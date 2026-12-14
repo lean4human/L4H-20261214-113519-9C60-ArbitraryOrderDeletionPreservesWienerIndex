@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "47244f1aa3cdc0efcb2057536bb84442c1214f64f001f1b24b0c1c20ce491435",
-      "source": {
-        "revision": "3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
-        "path": "README.md",
-        "sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 2, Corollary 1, deletions in any order",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $k$, there is a finite connected simple graph and a designated $k$-element subset. After deleting any subcollection, the graph stays connected with its original Wiener index, and all remaining designated vertices lie in one automorphism orbit.",
@@ -35,7 +23,43 @@
           "title": "任意顺序删除指定顶点保持维纳指数",
           "value": "轨道断言和维纳指数等式均覆盖每个删除阶段。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "For each positive integer $k$, there is a finite connected simple graph and a designated $k$-element subset. After deleting any subcollection, the graph stays connected with its original Wiener index, and all remaining designated vertices lie in one automorphism orbit.",
+          "correspondence": "The orbit assertion and Wiener-index equality constrain every deletion stage.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-SmMazcveD1o1P5xQ_O2omc3kHpKfp5bGHpl0P6u12Mc",
+          "scope": "Page 2, Corollary 1, deletions in any order",
+          "source_statement": "orbit"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "cf89cdb02408ebb89102e98d2c1ecd68beefbaa80db5faab322fdbb88258e931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a16363897b72cff498cd882eda648e3f4e5ca058faf637dacb5b7e864493a898"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
+        "reviewer": "site-review-SmMazcveD1o1P5xQ_O2omc3kHpKfp5bGHpl0P6u12Mc",
+        "source_sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880",
+        "target_digest": "47244f1aa3cdc0efcb2057536bb84442c1214f64f001f1b24b0c1c20ce491435"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 2, Corollary 1, deletions in any order",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "3de10f085d5067ee7e30eb8fef66d3bdf4a0c30b",
+        "sha256": "3f7b5a2f00a8cf18c65e27fcc1feead9ef3f83a5c8eeb91623b123327da6c880"
+      },
+      "state": "ready",
+      "target_digest": "47244f1aa3cdc0efcb2057536bb84442c1214f64f001f1b24b0c1c20ce491435"
     }
   }
 }
